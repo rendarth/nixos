@@ -4,10 +4,15 @@
 
 {
   imports = [
+    # --- Bare-metal (voyager) ---
+    # ./hardware-configuration.nix
+    # ./modules/graphics.nix
+
+    # --- VM testing (uncomment hardware-configuration.nix after nixos-generate-config in VM) ---
     ./hardware-configuration.nix
+    ./modules/vm.nix
 
     ./modules/kernel.nix
-    ./modules/graphics.nix
     ./modules/audio.nix
     ./modules/desktop.nix
     ./modules/gaming.nix
