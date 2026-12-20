@@ -1,0 +1,12 @@
+# User-scoped Flatpaks (installed to ~/.local/share/flatpak on /home)
+com.github.tchx84.Flatseal
+com.nvidia.geforcenow
+com.onepassword.OnePassword
+com.orcaslicer.OrcaSlicer
+com.spotify.Client
+dev.vencord.Vesktop
+io.github.billsecond.mailcraft
+org.filezillaproject.Filezilla
+org.jeffvli.feishin
+org.gtk.Gtk3theme.adw-gtk3-dark
+org.gtk.Gtk3theme.Breeze

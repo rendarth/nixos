@@ -1,0 +1,7 @@
+# AUR packages (installed via yay after CachyOS + Arch repo packages)
+# Add any AUR-only packages you want here.
+duo_unix
+quiver-launcher-bin
+recomplauncher-bin
+voxtype-bin
+vscodium-bin

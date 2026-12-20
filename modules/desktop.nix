@@ -1,0 +1,51 @@
+# SDDM, MangoWM, DMS, Thunar + gvfs/tumbler.
+{ pkgs, ... }:
+
+{
+  services.displayManager.sddm = {
+    enable = true;
+    wayland.enable = true;
+  };
+
+  programs.mango.enable = true;
+  programs.dux-shell.enable = true;
+
+  # File manager, mounting, thumbnails, and keyring auto-unlock
+  programs.thunar.enable = true;
+  services.gvfs.enable = true;
+  services.tumbler.enable = true;
+  services.gnome.gnome-keyring.enable = true;
+  security.pam.services.sddm.enableGnomeKeyring = true;
+
+  xdg.portal = {
+    enable = true;
+    extraPortals = [ pkgs.xdg-desktop-portal-gtk ];
+  };
+
+  environment.systemPackages = with pkgs; [
+    alacritty
+    ffmpegthumbnailer
+    file-roller
+    xdg-utils
+  ];
+
+  # Auto-clone and link desktop dotfiles (MangoWM, DMS, Alacritty, Fish, Starship)
+  systemd.user.services.dotfiles-sync = {
+    description = "Clone/pull dotfiles and refresh ~/.config symlinks";
+    after = [ "network-online.target" ];
+    wantedBy = [ "default.target" ];
+    path = with pkgs; [ bash git gh openssh coreutils ];
+    serviceConfig = {
+      Type = "oneshot";
+    };
+    script = ''
+      REPO="$HOME/dotfiles"
+      if [ ! -d "$REPO/.git" ]; then
+        git clone https://github.com/rendarth/dotfiles.git "$REPO"
+      else
+        git -C "$REPO" pull --rebase --autostash || true
+      fi
+      exec bash "$REPO/bootstrap.sh"
+    '';
+  };
+}

@@ -1,0 +1,22 @@
+{
+  description = "NixOS configuration for voyager (ASUS ROG NUC14SRK)";
+
+  inputs = {
+    nixpkgs.url = "github:NixOS/nixpkgs/nixos-unstable";
+    nix-flatpak.url = "github:gmodena/nix-flatpak/?ref=latest";
+    punktfunk.url = "git+https://git.unom.io/unom/punktfunk?ref=nix-stable";
+    # recomplauncher.url = "github:elripalda/RecompLauncher";
+  };
+
+  outputs = { self, nixpkgs, nix-flatpak, punktfunk, ... }@inputs: {
+    nixosConfigurations.voyager = nixpkgs.lib.nixosSystem {
+      system = "x86_64-linux";
+      specialArgs = { inherit inputs; };
+      modules = [
+        nix-flatpak.nixosModules.nix-flatpak
+        punktfunk.nixosModules.default
+        ./configuration.nix
+      ];
+    };
+  };
+}
