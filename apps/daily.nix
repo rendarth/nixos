@@ -19,5 +19,6 @@ in
     libreoffice-fresh
     filezilla
     qbittorrent
+    obsidian
   ];
 }

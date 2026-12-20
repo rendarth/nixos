@@ -10,8 +10,11 @@
     jq
     ripgrep
     rsync
+    rclone
     wget
     unzip
     micro
+    btop
+    fastfetch
   ];
 }

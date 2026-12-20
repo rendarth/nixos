@@ -26,6 +26,8 @@
     alacritty
     ffmpegthumbnailer
     file-roller
+    libsForQt5.qt5ct
+    qt6Packages.qt6ct
     xdg-utils
   ];
 
