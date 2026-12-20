@@ -8,6 +8,7 @@
   };
 
   # File manager, mounting, thumbnails, and keyring auto-unlock
+  programs.dconf.enable = true;
   programs.thunar.enable = true;
   services.gvfs.enable = true;
   services.tumbler.enable = true;
@@ -20,7 +21,9 @@
   };
 
   environment.systemPackages = with pkgs; [
+    adw-gtk3
     alacritty
+    capitaine-cursors
     ffmpegthumbnailer
     file-roller
     libsForQt5.qt5ct
