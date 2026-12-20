@@ -14,7 +14,7 @@ in
   };
 
   environment.systemPackages = with pkgs; [
-    brave
+    brave-origin
     vesktop
     libreoffice
     filezilla
