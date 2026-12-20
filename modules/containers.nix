@@ -22,7 +22,4 @@
 
   # Lets non-Nix binaries from Distrobox find libraries via NIX_LD.
   programs.nix-ld.enable = true;
-
-  # Enables NVIDIA CDI (--device nvidia.com/gpu=all) inside Podman/Distrobox.
-  hardware.nvidia-container-toolkit.enable = true;
 }

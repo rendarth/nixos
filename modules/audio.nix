@@ -9,7 +9,7 @@
     alsa.enable = true;
     alsa.support32Bit = true;
     pulse.enable = true;
-    jack.enable = true;
+    # Use the `pw-jack <cmd>` wrapper when JACK compatibility is needed.
     wireplumber.enable = true;
   };
 # adding pavu just in case

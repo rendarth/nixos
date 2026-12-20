@@ -16,7 +16,7 @@ in
   environment.systemPackages = with pkgs; [
     brave
     vesktop
-    libreoffice-fresh
+    libreoffice
     filezilla
     qbittorrent
     obsidian

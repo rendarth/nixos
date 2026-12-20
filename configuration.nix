@@ -4,17 +4,10 @@
 
 {
   imports = [
-    # --- Bare-metal (voyager) ---
-    # ./hardware-configuration.nix
-    # ./modules/graphics.nix
-
-    # --- VM testing (uncomment hardware-configuration.nix after nixos-generate-config in VM) ---
-    ./hardware-configuration.nix
-    ./modules/vm.nix
-
     ./modules/kernel.nix
     ./modules/audio.nix
     ./modules/desktop.nix
+    ./modules/wm.nix
     ./modules/gaming.nix
     ./modules/containers.nix
     ./modules/services.nix
@@ -22,6 +15,7 @@
     ./apps/daily.nix
     ./apps/dev.nix
     ./apps/ai.nix
+    ./apps/app-config.nix
   ];
 
   # Steam, NVIDIA, Spotify, Antigravity CLI, etc.

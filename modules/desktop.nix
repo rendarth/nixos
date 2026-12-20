@@ -1,4 +1,4 @@
-# SDDM, MangoWM, DMS, Thunar + gvfs/tumbler.
+# Shared desktop plumbing: SDDM, Thunar + gvfs/tumbler, portals, keyring, dotfiles.
 { pkgs, ... }:
 
 {
@@ -6,9 +6,6 @@
     enable = true;
     wayland.enable = true;
   };
-
-  programs.mango.enable = true;
-  programs.dux-shell.enable = true;
 
   # File manager, mounting, thumbnails, and keyring auto-unlock
   programs.thunar.enable = true;
@@ -47,6 +44,8 @@
       else
         git -C "$REPO" pull --rebase --autostash || true
       fi
+      # Ensure DMS wallpaper directories exist on fresh installs
+      mkdir -p "$HOME/Pictures/Wallpapers/.all"
       exec bash "$REPO/bootstrap.sh"
     '';
   };

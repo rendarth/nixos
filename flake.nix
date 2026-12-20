@@ -9,16 +9,25 @@
     # recomplauncher.url = "github:elripalda/RecompLauncher";
   };
 
-  outputs = { self, nixpkgs, nix-flatpak, punktfunk, spicetify-nix, ... }@inputs: {
-    nixosConfigurations.voyager = nixpkgs.lib.nixosSystem {
-      system = "x86_64-linux";
-      specialArgs = { inherit inputs; };
-      modules = [
-        nix-flatpak.nixosModules.nix-flatpak
-        punktfunk.nixosModules.default
-        spicetify-nix.nixosModules.default
-        ./configuration.nix
-      ];
+  outputs = { self, nixpkgs, nix-flatpak, punktfunk, spicetify-nix, ... }@inputs:
+    let
+      mkHost = hostPath:
+        nixpkgs.lib.nixosSystem {
+          system = "x86_64-linux";
+          specialArgs = { inherit inputs; };
+          modules = [
+            nix-flatpak.nixosModules.nix-flatpak
+            punktfunk.nixosModules.default
+            spicetify-nix.nixosModules.default
+            ./configuration.nix
+            hostPath
+          ];
+        };
+    in
+    {
+      nixosConfigurations = {
+        voyager = mkHost ./hosts/voyager;
+        voyager-vm = mkHost ./hosts/voyager-vm;
+      };
     };
-  };
 }
