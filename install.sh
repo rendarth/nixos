@@ -72,13 +72,14 @@ partprobe "${DISK}"
 udevadm settle
 
 echo "=== Formatting ${BOOT_PART} (FAT32) and ${ROOT_PART} (ext4) ==="
-mkfs.fat -F 32 -n boot "${BOOT_PART}"
+mkfs.fat -F 32 -n BOOT "${BOOT_PART}"
 mkfs.ext4 -F -L nixos "${ROOT_PART}"
+udevadm settle
 
 echo "=== Mounting filesystems to /mnt ==="
-mount "${ROOT_PART}" /mnt
+mount -t ext4 "${ROOT_PART}" /mnt
 mkdir -p /mnt/boot
-mount -o umask=077 "${BOOT_PART}" /mnt/boot
+mount -t vfat -o umask=077 "${BOOT_PART}" /mnt/boot
 
 echo "=== Generating hardware configuration ==="
 nixos-generate-config --root /mnt
