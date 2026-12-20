@@ -6,6 +6,8 @@
     nix-flatpak.url = "github:gmodena/nix-flatpak/?ref=latest";
     punktfunk.url = "git+https://git.unom.io/unom/punktfunk?ref=nix-stable";
     spicetify-nix.url = "github:Gerg-L/spicetify-nix";
+    kwepaperpicker.url = "github:theblack-don/kwepaperpicker";
+    
     # recomplauncher.url = "github:elripalda/RecompLauncher";
   };
 
