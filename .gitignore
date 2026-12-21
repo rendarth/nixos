@@ -3,4 +3,3 @@ result-*
 .direnv/
 *.bak
 *.bak.*
-hardware-configuration.nix

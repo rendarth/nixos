@@ -185,7 +185,32 @@ in
   # ---------------------------------------------------------------------------
   # Users & Shell
   # ---------------------------------------------------------------------------
-  programs.fish.enable = true;
+  programs.fish = {
+    enable = true;
+    interactiveShellInit = ''
+      function nixpush --description "Commit and push /etc/nixos to GitHub"
+          set -l repo /etc/nixos
+
+          if test -z (git -C $repo status --porcelain | string collect)
+              echo "No changes in $repo."
+              return 0
+          end
+
+          git -C $repo status --short
+          read -P "Commit message: " msg
+
+          if test -z (string trim -- "$msg")
+              echo "Aborted: empty commit message."
+              return 1
+          end
+
+          git -C $repo add -A
+          and git -C $repo commit -m "$msg"
+          and git -C $repo push
+          and echo "Committed and pushed /etc/nixos to GitHub."
+      end
+    '';
+  };
   programs.starship.enable = true;
   programs.nh = {
     enable = true;
