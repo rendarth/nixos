@@ -20,5 +20,6 @@ in
     filezilla
     qbittorrent
     obsidian
+    
   ];
 }
