@@ -16,5 +16,6 @@
     micro
     btop
     fastfetch
+    distroshelf
   ];
 }

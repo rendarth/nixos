@@ -16,10 +16,10 @@ in
 
   config = {
     ## services and daemons.. Drops it into the PATH
-    services.ollama = {
-      enable = lib.mkDefault true;
-      package = pkgs.ollama-cuda;
-    };
+#    services.ollama = {
+ #     enable = lib.mkDefault true;
+  #    package = pkgs.ollama-cuda;
+   # };
 
     ## packages
     environment.systemPackages = with pkgs; [

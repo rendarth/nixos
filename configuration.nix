@@ -43,9 +43,13 @@
   networking.firewall.enable = true;
   services.resolved.enable = true;
 
-  # Shell
+  # Shell & Nix helper
   programs.fish.enable = true;
   programs.starship.enable = true;
+  programs.nh = {
+    enable = true;
+    flake = "/etc/nixos";
+  };
 
   # User account (set password after install with `passwd pat`)
   users.users.pat = {

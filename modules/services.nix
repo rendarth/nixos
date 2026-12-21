@@ -40,15 +40,29 @@
       order = 11000;
     };
 
-    # Declarative Flatpaks (via nix-flatpak; Flathub is configured automatically)
+    # Declarative Flatpaks (via nix-flatpak)
     services.flatpak = {
       enable = true;
+      remotes = [
+        {
+          name = "flathub";
+          location = "https://dl.flathub.org/repo/flathub.flatpakrepo";
+        }
+        {
+          name = "GeForceNOW";
+          location = "https://international.download.nvidia.com/GFNLinux/flatpak/geforcenow.flatpakrepo";
+        }
+      ];
       packages = [
         "com.github.tchx84.Flatseal"
-        "com.nvidia.geforcenow"
+        {
+          appId = "com.nvidia.geforcenow";
+          origin = "GeForceNOW";
+        }
         "com.onepassword.OnePassword"
         "com.orcaslicer.OrcaSlicer"
-        "io.github.billsecond.mailcraft"
+        # Not on Flathub (install manually via .flatpak bundle from mailcraft.dev / GitHub releases)
+        # "io.github.billsecond.mailcraft"
         "org.jeffvli.feishin"
         "org.gtk.Gtk3theme.adw-gtk3-dark"
         "org.gtk.Gtk3theme.Breeze"
