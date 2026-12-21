@@ -1,9 +1,10 @@
 #!/usr/bin/env bash
-# Automated NixOS bootstrap installer for rendarth/nixos (voyager / voyager-vm).
+# Automated NixOS bootstrap installer for rendarth/nixos (voyager).
 # Designed to be run as root from the NixOS Minimal ISO.
 set -euo pipefail
 
 REPO_URL="https://github.com/rendarth/nixos.git"
+HOST="voyager"
 
 if [ "${EUID}" -ne 0 ]; then
   echo "Error: please run this script as root (e.g. sudo bash install.sh)." >&2
@@ -16,24 +17,6 @@ if ! command -v git >/dev/null 2>&1 || ! command -v parted >/dev/null 2>&1; then
   exec nix-shell -p git parted --run "bash $(printf '%q' "$0") $(printf '%q ' "$@")"
 fi
 
-echo "Select NixOS host profile:"
-echo "  1) voyager    (bare-metal ASUS ROG NUC14SRK — NVIDIA, Ollama, Duo)"
-echo "  2) voyager-vm (QEMU/KVM VM — no NVIDIA, no Ollama, no Duo)"
-read -r -p "Choice [1/2]: " HOST_CHOICE
-case "${HOST_CHOICE}" in
-  1|voyager)
-    HOST="voyager"
-    ;;
-  2|voyager-vm)
-    HOST="voyager-vm"
-    ;;
-  *)
-    echo "Error: invalid selection '${HOST_CHOICE}'." >&2
-    exit 1
-    ;;
-esac
-
-echo
 echo "Select partitioning mode:"
 echo "  1) Preserve /home — format ONLY an existing root partition (recommended for bare-metal)"
 echo "  2) Wipe whole disk — create fresh GPT + ESP + root (recommended for VM / blank disk)"
@@ -172,10 +155,10 @@ echo "=== Cloning ${REPO_URL} into /mnt/etc/nixos ==="
 rm -rf /mnt/etc/nixos
 git clone "${REPO_URL}" /mnt/etc/nixos
 
-HW_DEST="/mnt/etc/nixos/hosts/${HOST}/hardware-configuration.nix"
+HW_DEST="/mnt/etc/nixos/hardware-configuration.nix"
 cp "${TMP_HW}" "${HW_DEST}"
 rm -f "${TMP_HW}"
-git -C /mnt/etc/nixos add "hosts/${HOST}/hardware-configuration.nix"
+git -C /mnt/etc/nixos add "hardware-configuration.nix"
 
 echo "=== Installing NixOS (.#${HOST}) ==="
 NIX_CONFIG="experimental-features = nix-command flakes" \
