@@ -3,7 +3,7 @@
 
 let
   kwepaperpicker = inputs.kwepaperpicker.packages.${pkgs.stdenv.hostPlatform.system}.default;
-  # spicePkgs = inputs.spicetify-nix.legacyPackages.${pkgs.stdenv.hostPlatform.system};
+  spicePkgs = inputs.spicetify-nix.legacyPackages.${pkgs.stdenv.hostPlatform.system};
 
   # Chrome Web Store extension IDs to force-install in Brave.
   braveExtensions = [
@@ -144,6 +144,23 @@ in
   # ---------------------------------------------------------------------------
   # Desktop, WM & Shell
   # ---------------------------------------------------------------------------
+  fonts = {
+    packages = with pkgs; [
+      nerd-fonts.iosevka
+      noto-fonts-color-emoji
+    ];
+
+    fontconfig = {
+      enable = true;
+      defaultFonts = {
+        sansSerif = [ "Iosevka Nerd Font Propo" "Iosevka Nerd Font" ];
+        serif = [ "Iosevka Nerd Font Propo" "Iosevka Nerd Font" ];
+        monospace = [ "Iosevka Nerd Font Mono" "Iosevka Nerd Font" ];
+        emoji = [ "Noto Color Emoji" ];
+      };
+    };
+  };
+
   services.displayManager.sddm = {
     enable = true;
     wayland.enable = true;
@@ -286,9 +303,18 @@ in
   # spicetify-nix installs Spotify automatically (do not also add pkgs.spotify)
   programs.spicetify = {
     enable = true;
-    # theme = spicePkgs.themes.catppuccin;
-    # colorScheme = "mocha";
-    # enabledExtensions = with spicePkgs.extensions; [ adblockify hidePodcasts ];
+    spotifyPackage = pkgs.spotify.overrideAttrs (old: {
+      postFixup = (old.postFixup or "") + ''
+        ln -sf /home/pat/.config/spicetify/matugen-colors.css "$out/share/spotify/Apps/xpui/matugen-colors.css"
+      '';
+    });
+    theme = spicePkgs.themes.default // {
+      injectCss = true;
+      replaceColors = true;
+      additionalCss = ''
+        @import url("matugen-colors.css");
+      '';
+    };
   };
 
   # Brave managed policy (ExtensionInstallForcelist)
