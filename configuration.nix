@@ -364,6 +364,7 @@ in
     qt6Packages.qt6ct
     xdg-utils
     pavucontrol
+    kooha
 
     # Daily apps
     brave-origin
