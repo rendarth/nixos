@@ -252,6 +252,15 @@ in
   # Lets non-Nix binaries from Distrobox find libraries via NIX_LD.
   programs.nix-ld.enable = true;
 
+  # Allow rootless Podman/Distrobox (--userns=keep-id, container root = subuid 100000)
+  # to traverse into container overlay storage even when /home/pat is 0700.
+  systemd.tmpfiles.rules = [
+    "A+ /home/pat - - - - u:100000:--x"
+    "A+ /home/pat/.local - - - - u:100000:--x"
+    "A+ /home/pat/.local/share/containers - - - - u:100000:--x"
+    "A+ /home/pat/.local/share/containers/storage - - - - u:100000:--x"
+  ];
+
   # KVM/QEMU
   virtualisation.libvirtd.enable = true;
   programs.virt-manager.enable = true;
