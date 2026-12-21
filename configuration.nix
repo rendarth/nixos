@@ -287,8 +287,8 @@ in
         appId = "com.nvidia.geforcenow";
         origin = "GeForceNOW";
       }
-      "com.onepassword.OnePassword"
-      "com.orcaslicer.OrcaSlicer"
+      
+      
       # Not on Flathub (install manually via .flatpak bundle from mailcraft.dev / GitHub releases)
       # "io.github.billsecond.mailcraft"
       "org.jeffvli.feishin"
@@ -366,6 +366,7 @@ in
     antigravity-cli
     opencode
     voxtype
+    herdr
 
     # Gaming
     heroic
