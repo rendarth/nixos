@@ -2,6 +2,7 @@
 
 {
   imports = [
+    ./packages.nix
     ./shell.nix
     ./distrobox.nix
     ./dotfiles.nix

@@ -20,6 +20,7 @@ let
     "fastfetch"
     "btop"
     "cava"
+    "starship.toml"
   ];
 in
 {
