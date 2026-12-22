@@ -311,6 +311,16 @@ in
     order = 11000;
   };
 
+ 
+    # auto-updates - monthly for now. Maybe weekly later idk
+  	system.autoUpgrade.enable = true;
+  	system.autoUpgrade.dates = "monthly";
+  	# automatic cleanup
+  	nix.gc.automatic= true;
+  	nix.gc.dates = "daily";
+  	nix.gc.options = "--delete-older-than-10d";
+  	nix.settings.auto-optimise-store = true;
+  
   # Ollama (disabled for now)
   # services.ollama = {
   #   enable = true;
