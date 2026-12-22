@@ -1,8 +1,12 @@
 {
-  description = "NixOS configuration for voyager (ASUS ROG NUC14SRK)";
+  description = "NixOS configuration for spear-of-hope (ASUS ROG NUC14SRK)";
 
   inputs = {
     nixpkgs.url = "github:NixOS/nixpkgs/nixos-unstable";
+    home-manager = {
+      url = "github:nix-community/home-manager";
+      inputs.nixpkgs.follows = "nixpkgs";
+    };
     nix-flatpak.url = "github:gmodena/nix-flatpak/?ref=latest";
     punktfunk.url = "git+https://git.unom.io/unom/punktfunk?ref=nix-stable";
     spicetify-nix.url = "github:Gerg-L/spicetify-nix";
@@ -11,16 +15,12 @@
     # recomplauncher.url = "github:elripalda/RecompLauncher";
   };
 
-  outputs = { nixpkgs, nix-flatpak, punktfunk, spicetify-nix, ... }@inputs: {
-    nixosConfigurations.voyager = nixpkgs.lib.nixosSystem {
+  outputs = { nixpkgs, ... }@inputs: {
+    nixosConfigurations.spear-of-hope = nixpkgs.lib.nixosSystem {
       system = "x86_64-linux";
       specialArgs = { inherit inputs; };
       modules = [
-        nix-flatpak.nixosModules.nix-flatpak
-        punktfunk.nixosModules.default
-        spicetify-nix.nixosModules.default
-        ./hardware-configuration.nix
-        ./configuration.nix
+        ./hosts/spear-of-hope
       ];
     };
   };
