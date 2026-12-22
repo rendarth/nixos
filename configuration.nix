@@ -30,6 +30,17 @@ in
   };
 
   # ---------------------------------------------------------------------------
+  # Punktfunk (streaming host)
+  # ---------------------------------------------------------------------------
+  services.punktfunk.host = {
+    enable = true;
+    users = [ "pat" ];
+    openFirewall = true;
+    autoStart = true;
+    desktopSession = true;
+    gamescopeHdr = false; # skip patched gamescope build (enable only if you need HDR10 gamescope streaming)
+  };
+  # ---------------------------------------------------------------------------
   # Bootloader, Kernel & Swap
   # ---------------------------------------------------------------------------
   boot.loader.systemd-boot.enable = true;
@@ -166,6 +177,11 @@ in
     wayland.enable = true;
   };
 
+  services.displayManager.autoLogin = {
+  	enable = true;
+  	user = "pat";
+  };
+  
   programs.mango.enable = true;
   programs.dux-shell.enable = true;
 
@@ -255,10 +271,10 @@ in
   # Allow rootless Podman/Distrobox (--userns=keep-id, container root = subuid 100000)
   # to traverse into container overlay storage even when /home/pat is 0700.
   systemd.tmpfiles.rules = [
-    "A+ /home/pat - - - - u:100000:--x"
-    "A+ /home/pat/.local - - - - u:100000:--x"
-    "A+ /home/pat/.local/share/containers - - - - u:100000:--x"
-    "A+ /home/pat/.local/share/containers/storage - - - - u:100000:--x"
+    "a+ /home/pat - - - - u:100000:--x"
+    "a+ /home/pat/.local - - - - u:100000:--x"
+    "a+ /home/pat/.local/share/containers - - - - u:100000:--x"
+    "a+ /home/pat/.local/share/containers/storage - - - - u:100000:--x"
   ];
 
   # KVM/QEMU
