@@ -17,8 +17,15 @@
   # ---------------------------------------------------------------------------
   # auto updates
   # ---------------------------------------------------------------------------
-  system.autoUpgrade.enable = true;
-  system.autoUpgrade.dates = "monthly";
+  system.autoUpgrade = {
+  	enable = true;
+  	dates = "monthly";
+  	flake = "/etc/nixos#spear-of-hope";
+  	flags = [
+  		"--recreate-lock-file";
+  		"--commit-lock-file";
+  	];
+  };
 
   # ---------------------------------------------------------------------------
   # automatic cleanup
