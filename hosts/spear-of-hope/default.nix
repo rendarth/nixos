@@ -13,7 +13,7 @@
     ../../modules/nixos/services.nix
     ../../modules/nixos/apps.nix
   ];
-
+  
   # ---------------------------------------------------------------------------
   # Hostname
   # ---------------------------------------------------------------------------
@@ -74,6 +74,43 @@
     ];
   };
 
+  environment.systemPackages = [pkgs.cifs-utils];
+
+  fileSystems."/home/pat/Shares/Data" = {
+  	device = "//10.10.1.70/Data";
+  	fsType = "cifs";
+  	options = [
+  		"credeitnials=/root/.smb-nas"
+  		"uid=1000"
+  		"gid=100"
+  		"file_mode=0664"
+  		"dir_mode=0775"
+  		"x-systemd.automount"
+  		"noauto"
+  		"nofail"
+  		"x-systemd.idle-timeout=600"
+  		"x-systemd.device-timeout=15s"
+  		"x-systemd.mount-timeout=15s"
+  	];
+  };
+
+  fileSystems."/home/pat/Shares/NAS" = {
+         device = "//10.10.1.70/NAS";
+         fsType = "cifs";
+         options = [
+           "credentials=/root/.smb-nas"
+           "uid=1000"
+           "gid=100"
+           "file_mode=0664"
+           "dir_mode=0775"
+           "x-systemd.automount"
+           "noauto"
+           "nofail"
+           "x-systemd.idle-timeout=600"
+           "x-systemd.device-timeout=15s"
+           "x-systemd.mount-timeout=15s"
+     ];
+   };
   # ---------------------------------------------------------------------------
   # Graphics & NVIDIA
   # ---------------------------------------------------------------------------
