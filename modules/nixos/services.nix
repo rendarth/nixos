@@ -1,29 +1,6 @@
 { pkgs, inputs, ... }:
 
 {
-  imports = [
-    inputs.punktfunk.nixosModules.default
-  ];
-
-  # ---------------------------------------------------------------------------
-  # Punktfunk (streaming host)
-  # ---------------------------------------------------------------------------
-  nix.settings = {
-    extra-substituters = [ "https://nix.unom.io" ];
-    extra-trusted-public-keys = [
-      "punktfunk-cache-1:yhOJmHxzg6tzXpxSFzlYn6Pc6r0jHprsWqt8MZC654o="
-    ];
-  };
-
-  services.punktfunk.host = {
-    enable = true;
-    users = [ "pat" ];
-    openFirewall = true;
-    autoStart = true;
-    desktopSession = true;
-    gamescopeHdr = false; # skip patched gamescope build
-  };
-
   # ---------------------------------------------------------------------------
   # System Services & Security
   # ---------------------------------------------------------------------------

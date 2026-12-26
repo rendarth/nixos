@@ -80,7 +80,7 @@
   	device = "//10.10.1.70/Data";
   	fsType = "cifs";
   	options = [
-  		"credeitnials=/root/.smb-nas"
+  		"credentials=/root/.smb-nas"
   		"uid=1000"
   		"gid=100"
   		"file_mode=0664"
