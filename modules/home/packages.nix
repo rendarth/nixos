@@ -20,6 +20,7 @@
     rclone
     wget
     unzip
+    _7zz-rar
     micro
     btop
     fastfetch

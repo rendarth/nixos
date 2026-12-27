@@ -48,6 +48,40 @@
         description = "Commit and push ~/dotfiles";
         body = "_push_repo $HOME/dotfiles";
       };
+
+      dev = {
+        description = "Manage the ~/Projects dev container (always scoped to ~/Projects)";
+        body = ''
+          set -l workspace "$HOME/Projects"
+          set -l cmd $argv[1]
+
+          switch "$cmd"
+            case up
+              devcontainer up --workspace-folder "$workspace" --docker-path podman
+            case down
+              set -l ids (podman ps -q --filter "label=devcontainer.local_folder=$workspace")
+              if test (count $ids) -eq 0
+                echo "No running dev container for $workspace."
+                return 0
+              end
+              podman stop $ids
+            case shell
+              devcontainer exec --workspace-folder "$workspace" --docker-path podman bash
+            case exec
+              if test (count $argv) -lt 2
+                devcontainer exec --workspace-folder "$workspace" --docker-path podman bash
+              else
+                devcontainer exec --workspace-folder "$workspace" --docker-path podman $argv[2..-1]
+              end
+            case status
+              podman ps --filter "label=devcontainer.local_folder=$workspace"
+            case '*'
+              echo "Usage: dev <up|down|shell|exec [cmd]|status>"
+              echo "Always scoped to $workspace"
+              return 1
+          end
+        '';
+      };
     };
   };
 

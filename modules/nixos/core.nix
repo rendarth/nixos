@@ -22,8 +22,8 @@
   	dates = "monthly";
   	flake = "/etc/nixos#spear-of-hope";
   	flags = [
-  		"--recreate-lock-file";
-  		"--commit-lock-file";
+  		"--recreate-lock-file"
+  		"--commit-lock-file"
   	];
   };
 
