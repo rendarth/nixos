@@ -1,6 +1,6 @@
-# Voyager NixOS Configuration
+#  NixOS Configuration
 
-Flattened, single-host NixOS flake configuration for **voyager** (ASUS ROG NUC14SRK).
+Flattened NixOS flake configuration for **spear-of-hope** (ASUS ROG NUC14SRK) and **voyager** (Macbook Air M4).
 
 ## Layout
 
