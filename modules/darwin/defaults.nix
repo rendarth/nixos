@@ -10,6 +10,8 @@
       show-recents = false;
       mru-spaces = false;
       minimize-to-application = true;
+      persistent-apps = [ ];
+      persistent-others = [ ];
     };
 
     # Spaces: separate spaces per display (recommended for AeroSpace)

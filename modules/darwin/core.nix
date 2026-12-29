@@ -13,10 +13,12 @@
   # Touch ID for sudo
   security.pam.services.sudo_local.touchIdAuth = true;
 
-  # System packages (Alacritty via Nix since Homebrew disabled the unsigned cask; dev containers via OrbStack)
+  # System packages (GUI apps via Nix symlinked into /Applications/Nix Apps; dev containers via OrbStack)
   environment.systemPackages = with pkgs; [
     alacritty
+    brave-origin
     devcontainer
+    duti
   ];
 
   # Fonts for Alacritty, Starship, and SketchyBar

@@ -6,15 +6,12 @@
     brave-origin
     vesktop
     libreoffice
-    filezilla
-    qbittorrent
     obsidian
 
     # Dev (Linux)
     vscodium
 
     # AI (Linux)
-    antigravity-cli
     voxtype
     herdr
   ];

@@ -25,7 +25,8 @@
       "aerospace"
 
       # Lean laptop GUI app set (parity with spear-of-hope)
-      "brave-browser"
+      "libreoffice"
+      "notunes"
       "obsidian"
       "orbstack"
       "raycast"

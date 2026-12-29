@@ -17,6 +17,11 @@
     fastfetch
 
     # AI (cross-platform)
+    antigravity-cli
     opencode
+
+    # Apps (cross-platform)
+    filezilla
+    qbittorrent
   ];
 }
