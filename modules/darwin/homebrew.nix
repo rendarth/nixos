@@ -26,11 +26,11 @@
 
       # Lean laptop GUI app set (parity with spear-of-hope)
       "libreoffice"
+      "mullvad-vpn"
       "notunes"
       "obsidian"
       "orbstack"
       "raycast"
-      "spotify"
       "vesktop"
       "vscodium"
     ];

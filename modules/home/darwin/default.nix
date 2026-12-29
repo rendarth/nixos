@@ -26,6 +26,10 @@
       if [ -n "$BRAVE_ID" ]; then
         $DUTI -s "$BRAVE_ID" mailto 2>/dev/null || true
         $DUTI -s "$BRAVE_ID" webcal 2>/dev/null || true
+        # Force-install Bitwarden & SponsorBlock (parity with spear-of-hope)
+        /usr/bin/defaults write "$BRAVE_ID" ExtensionInstallForcelist -array \
+          "nngceckbapebfimnlniiiahkandclblb;https://clients2.google.com/service/update2/crx" \
+          "mnjggcdmjocbbbhaepdhchncahnbgone;https://clients2.google.com/service/update2/crx" 2>/dev/null || true
       fi
     fi
 
