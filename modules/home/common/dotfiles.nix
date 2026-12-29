@@ -15,6 +15,8 @@ in
   home.activation.cloneDotfiles = lib.hm.dag.entryBefore [ "checkLinkTargets" ] ''
     if [ ! -d "${dotfilesDir}/.git" ]; then
       ${pkgs.git}/bin/git clone https://github.com/rendarth/dotfiles.git "${dotfilesDir}" || true
+    else
+      ${pkgs.git}/bin/git -C "${dotfilesDir}" pull --ff-only || true
     fi
     mkdir -p "${config.home.homeDirectory}/Pictures/Wallpapers/.all"
   '';
