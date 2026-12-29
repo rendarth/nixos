@@ -1,12 +1,8 @@
 { pkgs, ... }:
 
 {
-  nix = {
-    settings = {
-      experimental-features = [ "nix-command" "flakes" ];
-      warn-dirty = false;
-    };
-  };
+  # Determinate Nix manages the Nix daemon and nix.conf on voyager
+  nix.enable = false;
 
   nixpkgs.config.allowUnfree = true;
 
