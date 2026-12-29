@@ -12,6 +12,7 @@
         height=32 \
         blur_radius=20 \
         position=top \
+        topmost=on \
         sticky=on \
         padding_left=10 \
         padding_right=10 \
