@@ -6,8 +6,8 @@
     onActivation = {
       autoUpdate = true;
       upgrade = true;
-      # Keep "none" initially so existing apps on voyager are not unexpectedly removed.
-      cleanup = "none";
+      # Declaratively remove unmanaged Homebrew formulae and casks
+      cleanup = "zap";
     };
 
     taps = [
