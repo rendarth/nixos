@@ -42,8 +42,11 @@
     };
   };
 
-  # Apply menu bar / Dock defaults immediately on darwin-rebuild switch
+  # Apply menu bar / Dock defaults and ensure fish is the login shell
   system.activationScripts.postActivation.text = ''
     /usr/bin/killall SystemUIServer ControlCenter Dock 2>/dev/null || true
+    if [ "$(/usr/bin/dscl . -read /Users/pat UserShell | /usr/bin/awk '{print $2}')" != "/run/current-system/sw/bin/fish" ]; then
+      /usr/bin/chsh -s /run/current-system/sw/bin/fish pat
+    fi
   '';
 }
