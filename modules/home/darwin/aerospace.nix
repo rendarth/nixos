@@ -27,7 +27,7 @@
     [mode.main.binding]
     # App launchers (mirroring spear-of-hope MangoWM where practical)
     cmd-enter = 'exec-and-forget open -na Alacritty'
-    cmd-b = 'exec-and-forget open -a "Brave Origin"'
+    cmd-b = 'exec-and-forget open -a "Brave Browser"'
     cmd-e = 'exec-and-forget open -a Finder'
 
     # Window focus (Cmd + hjkl)

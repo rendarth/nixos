@@ -25,6 +25,7 @@
       "aerospace"
 
       # Lean laptop GUI app set (parity with spear-of-hope)
+      "brave-browser"
       "libreoffice"
       "mullvad-vpn"
       "notunes"

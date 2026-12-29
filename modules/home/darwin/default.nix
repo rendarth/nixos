@@ -13,24 +13,26 @@
   home.activation.setDefaultApps = lib.hm.dag.entryAfter [ "writeBoundary" ] ''
     DUTI="${pkgs.duti}/bin/duti"
 
-    # Mail & Calendar links -> Brave (register Gmail / Google Calendar as protocol handlers in Brave)
-    BRAVE_APP=""
-    for candidate in "/Applications/Nix Apps"/Brave*.app /Applications/Brave*.app; do
-      if [ -d "$candidate" ]; then
-        BRAVE_APP="$candidate"
-        break
-      fi
-    done
-    if [ -n "$BRAVE_APP" ]; then
-      BRAVE_ID=$(/usr/libexec/PlistBuddy -c 'Print :CFBundleIdentifier' "$BRAVE_APP/Contents/Info.plist" 2>/dev/null || true)
-      if [ -n "$BRAVE_ID" ]; then
-        $DUTI -s "$BRAVE_ID" mailto 2>/dev/null || true
-        $DUTI -s "$BRAVE_ID" webcal 2>/dev/null || true
-        # Force-install Bitwarden & SponsorBlock (parity with spear-of-hope)
-        /usr/bin/defaults write "$BRAVE_ID" ExtensionInstallForcelist -array \
-          "nngceckbapebfimnlniiiahkandclblb;https://clients2.google.com/service/update2/crx" \
-          "mnjggcdmjocbbbhaepdhchncahnbgone;https://clients2.google.com/service/update2/crx" 2>/dev/null || true
-      fi
+    # Mail & Calendar links + debloat policies -> Brave Browser
+    BRAVE_ID="com.brave.Browser"
+    if [ -d "/Applications/Brave Browser.app" ]; then
+      $DUTI -s "$BRAVE_ID" mailto 2>/dev/null || true
+      $DUTI -s "$BRAVE_ID" webcal 2>/dev/null || true
+
+      # Debloat Brave (disable Rewards, Wallet, VPN, Leo AI, News, Talk, Tor, telemetry)
+      /usr/bin/defaults write "$BRAVE_ID" BraveRewardsDisabled -bool true
+      /usr/bin/defaults write "$BRAVE_ID" BraveWalletDisabled -bool true
+      /usr/bin/defaults write "$BRAVE_ID" BraveVPNDisabled -bool true
+      /usr/bin/defaults write "$BRAVE_ID" BraveAIChatEnabled -bool false
+      /usr/bin/defaults write "$BRAVE_ID" BraveNewsDisabled -bool true
+      /usr/bin/defaults write "$BRAVE_ID" BraveTalkDisabled -bool true
+      /usr/bin/defaults write "$BRAVE_ID" TorDisabled -bool true
+      /usr/bin/defaults write "$BRAVE_ID" MetricsReportingEnabled -bool false
+
+      # Force-install Bitwarden & SponsorBlock (parity with spear-of-hope)
+      /usr/bin/defaults write "$BRAVE_ID" ExtensionInstallForcelist -array \
+        "nngceckbapebfimnlniiiahkandclblb;https://clients2.google.com/service/update2/crx" \
+        "mnjggcdmjocbbbhaepdhchncahnbgone;https://clients2.google.com/service/update2/crx"
     fi
 
     # Word docs, spreadsheets, presentations & PDFs -> LibreOffice

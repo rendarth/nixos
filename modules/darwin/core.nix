@@ -19,7 +19,6 @@ in
   # System packages (GUI apps via Nix symlinked into /Applications/Nix Apps; dev containers via OrbStack)
   environment.systemPackages = with pkgs; [
     alacritty
-    brave-origin
     devcontainer
     duti
     nh
