@@ -53,5 +53,19 @@
         ProcessType = "Interactive";
       };
     };
+
+    raycast = {
+      serviceConfig = {
+        ProgramArguments = [ "/usr/bin/open" "-g" "-a" "Raycast" ];
+        RunAtLoad = true;
+      };
+    };
+
+    notunes = {
+      serviceConfig = {
+        ProgramArguments = [ "/usr/bin/open" "-g" "-a" "noTunes" ];
+        RunAtLoad = true;
+      };
+    };
   };
 }
