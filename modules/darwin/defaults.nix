@@ -39,4 +39,9 @@
       FXPreferredViewStyle = "Nlsv";
     };
   };
+
+  # Apply menu bar / Dock defaults immediately on darwin-rebuild switch
+  system.activationScripts.postActivation.text = ''
+    /usr/bin/killall SystemUIServer ControlCenter Dock 2>/dev/null || true
+  '';
 }

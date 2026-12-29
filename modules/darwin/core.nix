@@ -23,4 +23,33 @@
   fonts.packages = with pkgs; [
     nerd-fonts.jetbrains-mono
   ];
+
+  # Declarative launchd user agents for SketchyBar and JankyBorders
+  launchd.user.agents = {
+    sketchybar = {
+      serviceConfig = {
+        ProgramArguments = [ "/opt/homebrew/bin/sketchybar" ];
+        RunAtLoad = true;
+        KeepAlive = true;
+        ProcessType = "Interactive";
+        EnvironmentVariables = {
+          PATH = "/opt/homebrew/bin:/run/current-system/sw/bin:/usr/bin:/bin";
+        };
+      };
+    };
+
+    jankyborders = {
+      serviceConfig = {
+        ProgramArguments = [
+          "/opt/homebrew/bin/borders"
+          "active_color=0xff89b4fa"
+          "inactive_color=0xff45475a"
+          "width=4.0"
+        ];
+        RunAtLoad = true;
+        KeepAlive = true;
+        ProcessType = "Interactive";
+      };
+    };
+  };
 }

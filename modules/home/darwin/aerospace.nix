@@ -4,11 +4,7 @@
   xdg.configFile."aerospace/aerospace.toml".text = ''
     start-at-login = true
 
-    after-startup-command = [
-      'exec-and-forget /opt/homebrew/bin/borders active_color=0xff89b4fa inactive_color=0xff45475a width=4.0',
-      'exec-and-forget /opt/homebrew/bin/brew services start sketchybar',
-    ]
-
+    # SketchyBar and JankyBorders are managed by launchd (modules/darwin/core.nix)
     exec-on-workspace-change = [
       '/bin/bash', '-c',
       '/opt/homebrew/bin/sketchybar --trigger aerospace_workspace_change FOCUSED_WORKSPACE=$AEROSPACE_FOCUSED_WORKSPACE',
