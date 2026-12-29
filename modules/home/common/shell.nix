@@ -1,5 +1,10 @@
-{ ... }:
+{ pkgs, ... }:
 
+let
+  isDarwin = pkgs.stdenv.hostPlatform.isDarwin;
+  nixConfigPath = if isDarwin then "/etc/nix-darwin" else "/etc/nixos";
+  containerRuntime = if isDarwin then "docker" else "podman";
+in
 {
   programs.fish = {
     enable = true;
@@ -40,8 +45,8 @@
       };
 
       pushnix = {
-        description = "Commit and push /etc/nixos";
-        body = "_push_repo /etc/nixos";
+        description = "Commit and push ${nixConfigPath}";
+        body = "_push_repo ${nixConfigPath}";
       };
 
       pushdots = {
@@ -57,24 +62,24 @@
 
           switch "$cmd"
             case up
-              devcontainer up --workspace-folder "$workspace" --docker-path podman
+              devcontainer up --workspace-folder "$workspace" --docker-path ${containerRuntime}
             case down
-              set -l ids (podman ps -q --filter "label=devcontainer.local_folder=$workspace")
+              set -l ids (${containerRuntime} ps -q --filter "label=devcontainer.local_folder=$workspace")
               if test (count $ids) -eq 0
                 echo "No running dev container for $workspace."
                 return 0
               end
-              podman stop $ids
+              ${containerRuntime} stop $ids
             case shell
-              devcontainer exec --workspace-folder "$workspace" --docker-path podman bash
+              devcontainer exec --workspace-folder "$workspace" --docker-path ${containerRuntime} bash
             case exec
               if test (count $argv) -lt 2
-                devcontainer exec --workspace-folder "$workspace" --docker-path podman bash
+                devcontainer exec --workspace-folder "$workspace" --docker-path ${containerRuntime} bash
               else
-                devcontainer exec --workspace-folder "$workspace" --docker-path podman $argv[2..-1]
+                devcontainer exec --workspace-folder "$workspace" --docker-path ${containerRuntime} $argv[2..-1]
               end
             case status
-              podman ps --filter "label=devcontainer.local_folder=$workspace"
+              ${containerRuntime} ps --filter "label=devcontainer.local_folder=$workspace"
             case '*'
               echo "Usage: dev <up|down|shell|exec [cmd]|status>"
               echo "Always scoped to $workspace"

@@ -1,8 +1,12 @@
 {
-  description = "NixOS configuration for spear-of-hope (ASUS ROG NUC14SRK)";
+  description = "Unified Nix flake for spear-of-hope (NixOS) and voyager (nix-darwin)";
 
   inputs = {
     nixpkgs.url = "github:NixOS/nixpkgs/nixos-unstable";
+    nix-darwin = {
+      url = "github:nix-darwin/nix-darwin/master";
+      inputs.nixpkgs.follows = "nixpkgs";
+    };
     home-manager = {
       url = "github:nix-community/home-manager";
       inputs.nixpkgs.follows = "nixpkgs";
@@ -14,12 +18,20 @@
     # recomplauncher.url = "github:elripalda/RecompLauncher";
   };
 
-  outputs = { nixpkgs, ... }@inputs: {
+  outputs = { nixpkgs, nix-darwin, ... }@inputs: {
     nixosConfigurations.spear-of-hope = nixpkgs.lib.nixosSystem {
       system = "x86_64-linux";
       specialArgs = { inherit inputs; };
       modules = [
         ./hosts/spear-of-hope
+      ];
+    };
+
+    darwinConfigurations.voyager = nix-darwin.lib.darwinSystem {
+      system = "aarch64-darwin";
+      specialArgs = { inherit inputs; };
+      modules = [
+        ./hosts/voyager
       ];
     };
   };

@@ -2,16 +2,7 @@
 
 {
   home.packages = with pkgs; [
-    # Core apps
-    brave-origin
-    vesktop
-    libreoffice
-    filezilla
-    qbittorrent
-    obsidian
-
-    # Dev & CLI
-    vscodium
+    # Dev & CLI (cross-platform)
     git
     gh
     jq
@@ -25,10 +16,7 @@
     btop
     fastfetch
 
-    # AI
-    antigravity-cli
+    # AI (cross-platform)
     opencode
-    voxtype
-    herdr
   ];
 }

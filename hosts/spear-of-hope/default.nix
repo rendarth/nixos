@@ -142,7 +142,7 @@
     useUserPackages = true;
     backupFileExtension = "backup";
     extraSpecialArgs = { inherit inputs; };
-    users.pat = import ../../modules/home;
+    users.pat = import ../../modules/home/linux;
   };
 
   system.stateVersion = "26.11";
