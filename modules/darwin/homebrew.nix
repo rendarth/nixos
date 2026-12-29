@@ -31,6 +31,7 @@
       "obsidian"
       "orbstack"
       "raycast"
+      "spotify"
       "vesktop"
       "vscodium"
     ];

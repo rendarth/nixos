@@ -1,13 +1,9 @@
-{ pkgs, inputs, ... }:
+{ pkgs, ... }:
 
 let
-  spicePkgs = inputs.spicetify-nix.legacyPackages.${pkgs.stdenv.hostPlatform.system};
   agentLibraryRepo = "https://github.com/rendarth/agent-library.git";
 in
 {
-  imports = [
-    inputs.spicetify-nix.darwinModules.default
-  ];
   # Determinate Nix manages the Nix daemon and nix.conf on voyager
   nix.enable = false;
 
@@ -39,15 +35,6 @@ in
     nerd-fonts.jetbrains-mono
     noto-fonts-color-emoji
   ];
-
-  # Spicetify (installs Spotify automatically; parity with spear-of-hope)
-  programs.spicetify = {
-    enable = true;
-    enabledExtensions = with spicePkgs.extensions; [
-      hidePodcasts
-    ];
-    theme = spicePkgs.themes.sleek;
-  };
 
   # Declarative launchd user agents for SketchyBar and JankyBorders
   launchd.user.agents = {
