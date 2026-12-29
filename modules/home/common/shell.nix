@@ -54,6 +54,22 @@ in
         body = "_push_repo $HOME/dotfiles";
       };
 
+      risa-agy = {
+        description = "Launch agy --dangerously-skip-permissions in ~/Projects/risa";
+        body = ''
+          cd "$HOME/Projects/risa"
+          and agy --dangerously-skip-permissions $argv
+        '';
+      };
+
+      risa-opencode = {
+        description = "Launch opencode in ~/Projects/risa";
+        body = ''
+          cd "$HOME/Projects/risa"
+          and opencode $argv
+        '';
+      };
+
       dev = {
         description = "Manage the ~/Projects dev container (always scoped to ~/Projects)";
         body = ''
