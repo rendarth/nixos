@@ -13,8 +13,9 @@
   # Touch ID for sudo
   security.pam.services.sudo_local.touchIdAuth = true;
 
-  # System packages (dev containers via OrbStack)
+  # System packages (Alacritty via Nix since Homebrew disabled the unsigned cask; dev containers via OrbStack)
   environment.systemPackages = with pkgs; [
+    alacritty
     devcontainer
   ];
 

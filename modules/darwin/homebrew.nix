@@ -25,7 +25,6 @@
       "aerospace"
 
       # Lean laptop GUI app set (parity with spear-of-hope)
-      "alacritty"
       "brave-browser"
       "obsidian"
       "orbstack"
