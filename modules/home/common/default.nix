@@ -5,6 +5,7 @@
     ./packages.nix
     ./shell.nix
     ./dotfiles.nix
+    ./ssh.nix
   ];
 
   home = {
