@@ -6,6 +6,7 @@
     ./shell.nix
     ./dotfiles.nix
     ./ssh.nix
+    ./agents.nix
   ];
 
   home = {

@@ -135,6 +135,12 @@
   hardware.nvidia-container-toolkit.enable = true;
 
   # ---------------------------------------------------------------------------
+  # Desktop Compositor & Monitors (host-specific)
+  # ---------------------------------------------------------------------------
+  # Monitors: HDMI-A-1 (Dell, 2560x1440@59.951, left) + DP-2 (LG, 2560x1440@164.958, VRR, right)
+  my.desktop.wms = [ "niri" "mango" ]; # add "hyprland" or "umbriel" anytime
+
+  # ---------------------------------------------------------------------------
   # Home Manager
   # ---------------------------------------------------------------------------
   home-manager = {
@@ -142,7 +148,10 @@
     useUserPackages = true;
     backupFileExtension = "backup";
     extraSpecialArgs = { inherit inputs; };
-    users.pat = import ../../modules/home/linux;
+    users.pat = {
+      imports = [ ../../modules/home/linux ];
+      my.shell.active = "quickshell"; # "quickshell" | "noctalia" | "waybar" | "none"
+    };
   };
 
   system.stateVersion = "26.11";

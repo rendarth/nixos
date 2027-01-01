@@ -14,22 +14,22 @@
     gui.enable = true;
   };
 
-  # Cisco Duo PAM for passwordless sudo (requires /etc/duo/skey on host)
-  security.duosec = {
-    pam.enable = true;
-    integrationKey = "YOUR_IKEY";
-    secretKeyFile = "/etc/duo/skey";
-    host = "api-XXXXXXXX.duosecurity.com";
-    autopush = true;
-    failmode = "safe";
-  };
-
-  security.pam.services.sudo.rules.auth.duo = {
-    enable = true;
-    control = "sufficient";
-    modulePath = "${pkgs.duo-unix}/lib/security/pam_duo.so";
-    order = 11000;
-  };
+  # Cisco Duo PAM for passwordless sudo (disabled — unconfigured placeholders)
+  # security.duosec = {
+  #   pam.enable = true;
+  #   integrationKey = "YOUR_IKEY";
+  #   secretKeyFile = "/etc/duo/skey";
+  #   host = "api-XXXXXXXX.duosecurity.com";
+  #   autopush = true;
+  #   failmode = "safe";
+  # };
+  #
+  # security.pam.services.sudo.rules.auth.duo = {
+  #   enable = true;
+  #   control = "sufficient";
+  #   modulePath = "${pkgs.duo-unix}/lib/security/pam_duo.so";
+  #   order = 11000;
+  # };
 
   # Ollama (disabled for now)
   # services.ollama = {
