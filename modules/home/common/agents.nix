@@ -4,7 +4,7 @@
   home.file.".gemini/config/mcp_config.json".text = builtins.toJSON {
     mcpServers = {
       nixos =
-        if pkgs.stdenv.isLinux then
+        if pkgs.stdenv.hostPlatform.isLinux then
           {
             command = "devcontainer";
             args = [

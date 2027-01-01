@@ -44,6 +44,8 @@ in
     user = "pat";
   };
 
+  programs.dux-shell.enable = true;
+
   # File manager, mounting, thumbnails, and keyring auto-unlock
   programs.dconf.enable = true;
   programs.thunar.enable = true;
@@ -59,7 +61,9 @@ in
   };
 
   environment.systemPackages = (with pkgs; [
+    adw-gtk3
     alacritty
+    capitaine-cursors
     ffmpegthumbnailer
     file-roller
     libsForQt5.qt5ct

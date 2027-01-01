@@ -148,10 +148,7 @@
     useUserPackages = true;
     backupFileExtension = "backup";
     extraSpecialArgs = { inherit inputs; };
-    users.pat = {
-      imports = [ ../../modules/home/linux ];
-      my.shell.active = "quickshell"; # "quickshell" | "noctalia" | "waybar" | "none"
-    };
+    users.pat = import ../../modules/home/linux;
   };
 
   system.stateVersion = "26.11";

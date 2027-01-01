@@ -4,7 +4,7 @@
   programs.ssh = {
     enable = true;
     enableDefaultConfig = false;
-    matchBlocks = {
+    settings = {
       "voyager" = {
         hostname = "10.10.1.237";
         user = "pat";
